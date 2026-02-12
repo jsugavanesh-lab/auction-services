@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home 1 - AuctionHub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Home 1 Specific Styles */
+        .home1-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home1-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,96C1248,75,1344,53,1392,42.7L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .home1-hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .home1-hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .home1-hero-text p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .home1-hero-visual {
+            position: relative;
+        }
+
+        .floating-cards {
+            position: relative;
+            height: 500px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .floating-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .floating-card-1 {
+            top: 0;
+            left: 0;
+            transform: rotate(-5deg);
+        }
+
+        .floating-card-2 {
+            top: 100px;
+            right: 0;
+            transform: rotate(5deg);
+        }
+
+        .floating-card-3 {
+            bottom: 0;
+            left: 50px;
+            transform: rotate(-3deg);
+        }
+
+        .floating-card img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .floating-card h4 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+
+        .floating-card .bid-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .bid-amount {
+            font-weight: 700;
+            color: #007bff;
+        }
+
+        .bid-timer {
+            background: #28a745;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .home1-features {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .home1-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .home1-feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .home1-feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .home1-feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .home1-categories {
+            padding: 5rem 0;
+        }
+
+        .home1-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .home1-category-card {
+            position: relative;
+            height: 300px;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .home1-category-card:hover {
+            transform: scale(1.05);
+        }
+
+        .home1-category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .home1-category-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+        }
+
+        .home1-category-overlay h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.5rem;
+        }
+
+        .home1-category-overlay p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .home1-hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .home1-hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .floating-cards {
+                height: 400px;
+            }
+
+            .floating-card img {
+                width: 150px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gavel"></i>
+                <span>AuctionHub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="home1.html" class="nav-link active">Home 1</a>
+                <a href="home2.html" class="nav-link">Home 2</a>
+                <a href="auctions.html" class="nav-link">Auctions</a>
+                <a href="vendor/dashboard.html" class="nav-link">Vendor</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="home1-hero">
+        <div class="container">
+            <div class="home1-hero-content">
+                <div class="home1-hero-text animate-slide-in-left">
+                    <h1>Discover Amazing Auctions</h1>
+                    <p>Bid on unique items, find great deals, and join our vibrant community of buyers and sellers</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-light btn-large" onclick="window.location.href='#auctions'">
+                            <i class="fas fa-search"></i> Explore Auctions
+                        </button>
+                        <button class="btn btn-outline-light btn-large" onclick="openModal('vendor-register')">
+                            <i class="fas fa-store"></i> Start Selling
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="home1-hero-visual animate-slide-in-right">
+                    <div class="floating-cards">
+                        <div class="floating-card floating-card-1 animate-float">
+                            <img src="https://i.pinimg.com/736x/ba/60/e6/ba60e65d441e831b15330b28b4e64fee.jpg" alt="Luxury Watch">
+                            <h4>Luxury Watch</h4>
+                            <div class="bid-info">
+                                <span class="bid-amount">$3,450</span>
+                                <span class="bid-timer">2h 15m</span>
+                            </div>
+                        </div>
+                        
+                        <div class="floating-card floating-card-2 animate-float" style="animation-delay: 0.5s;">
+                            <img src="https://i.pinimg.com/1200x/5d/96/95/5d96955316b9ffbaf8d7de44f50e30d4.jpg"" alt="Premium Laptop">
+                            <h4>MacBook Pro</h4>
+                            <div class="bid-info">
+                                <span class="bid-amount">$2,800</span>
+                                <span class="bid-timer">5h 30m</span>
+                            </div>
+                        </div>
+                        
+                        <div class="floating-card floating-card-3 animate-float" style="animation-delay: 1s;">
+                            <img src="https://i.pinimg.com/1200x/ac/41/9b/ac419be542adc67a33878443e317dbd4.jpg" alt="Modern Art">
+                            <h4>Abstract Art</h4>
+                            <div class="bid-info">
+                                <span class="bid-amount">$1,200</span>
+                                <span class="bid-timer">1d 2h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="home1-features">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Why Choose AuctionHub</h2>
+                <p class="section-subtitle">Experience the best online auction platform</p>
+            </div>
+            
+            <div class="home1-features-grid">
+                <div class="home1-feature-card animate-scale-in">
+                    <div class="home1-feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Bidding</h3>
+                    <p>Safe and secure auction platform with buyer protection and verified sellers</p>
+                </div>
+                
+                <div class="home1-feature-card animate-scale-in" style="animation-delay: 0.2s;">
+                    <div class="home1-feature-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>Live Auctions</h3>
+                    <p>Real-time bidding experience with live updates and instant notifications</p>
+                </div>
+                
+                <div class="home1-feature-card animate-scale-in" style="animation-delay: 0.4s;">
+                    <div class="home1-feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Trusted Community</h3>
+                    <p>Join thousands of verified buyers and sellers in our growing marketplace</p>
+                </div>
+                
+                <div class="home1-feature-card animate-scale-in" style="animation-delay: 0.6s;">
+                    <div class="home1-feature-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <h3>Great Deals</h3>
+                    <p>Find amazing bargains and unique items at competitive prices</p>
+                </div>
+                
+                <div class="home1-feature-card animate-scale-in" style="animation-delay: 0.8s;">
+                    <div class="home1-feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Bid on the go with our fully responsive mobile-optimized platform</p>
+                </div>
+                
+                <div class="home1-feature-card animate-scale-in" style="animation-delay: 1s;">
+                    <div class="home1-feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Get help whenever you need it with our dedicated customer support team</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="home1-categories">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Browse Categories</h2>
+                <p class="section-subtitle">Explore our diverse range of auction categories</p>
+            </div>
+            
+            <div class="home1-categories-grid">
+                <div class="home1-category-card animate-fade-in">
+                    <img src="https://i.pinimg.com/736x/3a/ae/86/3aae868aba87ff55ed2ab1ef43f8f9ef.jpg" alt="Electronics">
+                    <div class="home1-category-overlay">
+                        <h3>Electronics</h3>
+                        <p>Latest gadgets and tech devices</p>
+                    </div>
+                </div>
+                
+                <div class="home1-category-card animate-fade-in" style="animation-delay: 0.2s;">
+                    <img src="https://i.pinimg.com/1200x/52/8f/31/528f313041fec98f386193232900590b.jpg" alt="Vehicles">
+                    <div class="home1-category-overlay">
+                        <h3>Vehicles</h3>
+                        <p>Cars, motorcycles, and more</p>
+                    </div>
+                </div>
+                
+                <div class="home1-category-card animate-fade-in" style="animation-delay: 0.4s;">
+                    <img src="https://i.pinimg.com/736x/95/b0/d1/95b0d105913e8b4a298e43505f1d2768.jpg" alt="Art">
+                    <div class="home1-category-overlay">
+                        <h3>Art & Collectibles</h3>
+                        <p>Original artworks and rare items</p>
+                    </div>
+                </div>
+                
+                <div class="home1-category-card animate-fade-in" style="animation-delay: 0.6s;">
+                    <img src="https://i.pinimg.com/736x/b1/f1/12/b1f11239d204f9a105006fbd1ecbc897.jpg" alt="Fashion">
+                    <div class="home1-category-overlay">
+                        <h3>Fashion</h3>
+                        <p>Designer clothing and accessories</p>
+                    </div>
+                </div>
+                
+                <div class="home1-category-card animate-fade-in" style="animation-delay: 0.8s;">
+                    <img src="https://i.pinimg.com/736x/73/c9/b4/73c9b4c3c675cdaf7e292a5ab67dcf03.jpg" alt="Home">
+                    <div class="home1-category-overlay">
+                        <h3>Home & Garden</h3>
+                        <p>Furniture and decor items</p>
+                    </div>
+                </div>
+                
+                <div class="home1-category-card animate-fade-in" style="animation-delay: 1s;">
+                    <img src="https://picsum.photos/seed/home1-sports-equipment/400/300" alt="Sports">
+                    <div class="home1-category-overlay">
+                        <h3>Sports Equipment</h3>
+                        <p>Fitness gear and sporting goods</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Auctions Preview -->
+    <section class="live-auctions">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Live Auctions</h2>
+                <p class="section-subtitle">Currently active auctions ending soon</p>
+                <a href="auctions.html" class="btn btn-primary">View All Auctions</a>
+            </div>
+            
+            <div class="auctions-grid" id="home1AuctionsGrid">
+                <!-- Auctions will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content text-center">
+                <h2>Ready to Start Bidding?</h2>
+                <p>Join thousands of users finding great deals on AuctionHub</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large" onclick="openModal('register')">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="openModal('vendor-register')">
+                        <i class="fas fa-store"></i> Become a Seller
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gavel"></i>
+                        <span>AuctionHub</span>
+                    </div>
+                    <p>Your trusted online auction platform for unique finds and great deals.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="auctions.html">Auctions</a></li>
+                        <li><a href="vendor/dashboard.html">Sell</a></li>
+                        <li><a href="auth/profile.html">Profile</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Load sample auctions for home1
+        document.addEventListener('DOMContentLoaded', () => {
+            const home1Auctions = [
+                {
+                    id: 1,
+                    title: 'Vintage Rolex Submariner',
+                    currentBid: 12500,
+                    bids: 34,
+                    watchers: 892,
+                    timeLeft: '02:45:30',
+                    image: 'home1-rolex-auction-789',
+                    category: 'electronics'
+                },
+                {
+                    id: 2,
+                    title: 'MacBook Pro 16" M2 Max',
+                    currentBid: 2800,
+                    bids: 18,
+                    watchers: 456,
+                    timeLeft: '05:12:15',
+                    image: 'home1-macbook-auction-456',
+                    category: 'electronics'
+                },
+                {
+                    id: 3,
+                    title: 'Original Abstract Painting',
+                    currentBid: 3500,
+                    bids: 12,
+                    watchers: 234,
+                    timeLeft: '01:30:45',
+                    image: 'home1-painting-auction-123',
+                    category: 'art'
+                }
+            ];
+
+            const auctionsGrid = document.getElementById('home1AuctionsGrid');
+            if (auctionsGrid && auctionHub) {
+                auctionsGrid.innerHTML = home1Auctions.map(auction => auctionHub.createAuctionCard(auction)).join('');
+            }
+        });
+    </script>
+</body>
+</html>

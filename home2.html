@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home 2 - AuctionHub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Home 2 Specific Styles */
+        .home2-body {
+            background: #f8f9fa;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        .home2-navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .home2-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-top: 80px;
+        }
+
+        .home2-hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-up 15s infinite linear;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .home2-hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .home2-hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .home2-hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+        }
+
+        .home2-hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-glow {
+            background: linear-gradient(45deg, #00d4ff, #7b2ff7);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(123, 47, 247, 0.4);
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+
+        .btn-outline-glow {
+            background: transparent;
+            color: white;
+            border: 2px solid #00d4ff;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-glow:hover {
+            background: #00d4ff;
+            color: #0f0f0f;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .home2-stats {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+
+        .home2-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .home2-stat-item {
+            position: relative;
+        }
+
+        .home2-stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #007bff;
+            margin-bottom: 0.5rem;
+        }
+
+        .home2-stat-label {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .home2-auctions-showcase {
+            padding: 5rem 0;
+            background: #26314e;
+        }
+
+        .home2-auction-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .home2-auction-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .home2-auction-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .home2-auction-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .home2-auction-card:hover .home2-auction-image img {
+            transform: scale(1.1);
+        }
+
+        .home2-auction-overlay {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 0, 0, 0.8);
+            color: #00d4ff;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .home2-auction-details {
+            padding: 2rem;
+        }
+
+        .home2-auction-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .home2-auction-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .home2-bid-amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .home2-bid-info {
+            text-align: right;
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-weight: 500;
+        }
+
+        .home2-categories-dark {
+            padding: 5rem 0;
+            background: #1f4470;
+        }
+
+        .home2-category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .home2-category-item {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .home2-category-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: #00d4ff;
+        }
+
+        .home2-category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .home2-category-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .home2-category-count {
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-weight: 500;
+        }
+
+        .home2-features-dark {
+            padding: 5rem 0;
+            background: #2a2a3e;
+        }
+
+        .home2-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .home2-feature-item {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .home2-feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #00d4ff, #7b2ff7);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .home2-feature-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .home2-feature-content p {
+            color: rgba(255, 255, 255, 1);
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-weight: 400;
+        }
+
+        .home2-cta-dark {
+            padding: 5rem 0;
+            background: linear-gradient(45deg, #2a2a3e, #1f4470);
+            text-align: center;
+        }
+
+        .home2-cta-dark h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .home2-cta-dark p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 1);
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-weight: 500;
+        }
+
+        .text-white { color: white; }
+        .text-center { text-align: center; }
+
+        @media (max-width: 768px) {
+            .home2-hero-title {
+                font-size: 2.5rem;
+            }
+
+            .home2-hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .home2-hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .home2-stat-number {
+                font-size: 2rem;
+            }
+
+            .home2-feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .home2-feature-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="home2-body">
+    <!-- Navigation -->
+    <nav class="navbar home2-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gavel"></i>
+                <span>AuctionHub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="home1.html" class="nav-link">Home 1</a>
+                <a href="home2.html" class="nav-link active">Home 2</a>
+                <a href="auctions.html" class="nav-link">Auctions</a>
+                <a href="vendor/dashboard.html" class="nav-link">Vendor</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="home2-hero">
+        <div class="home2-hero-particles" id="particles"></div>
+        <div class="container">
+            <div class="home2-hero-content animate-fade-in">
+                <h1 class="home2-hero-title">Premium Auction Experience</h1>
+                <p class="home2-hero-subtitle">Discover exclusive items, place winning bids, and join the elite auction community</p>
+                <div class="home2-hero-buttons">
+                    <button class="btn-glow" onclick="window.location.href='#auctions'">
+                        <i class="fas fa-gavel"></i> Start Bidding
+                    </button>
+                    <button class="btn-outline-glow" onclick="openModal('vendor-register')">
+                        <i class="fas fa-store"></i> Become a Seller
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="home2-stats">
+        <div class="container">
+            <div class="home2-stats-grid">
+                <div class="home2-stat-item animate-scale-in">
+                    <div class="home2-stat-number" data-target="50000">0</div>
+                    <div class="home2-stat-label">Active Users</div>
+                </div>
+                <div class="home2-stat-item animate-scale-in" style="animation-delay: 0.2s;">
+                    <div class="home2-stat-number" data-target="10000">0</div>
+                    <div class="home2-stat-label">Live Auctions</div>
+                </div>
+                <div class="home2-stat-item animate-scale-in" style="animation-delay: 0.4s;">
+                    <div class="home2-stat-number" data-target="2500000">0</div>
+                    <div class="home2-stat-label">Items Sold</div>
+                </div>
+                <div class="home2-stat-item animate-scale-in" style="animation-delay: 0.6s;">
+                    <div class="home2-stat-number" data-target="98">0</div>
+                    <div class="home2-stat-label">Success Rate %</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auctions Showcase -->
+    <section class="home2-auctions-showcase" id="auctions">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title text-white">Featured Auctions</h2>
+                <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8);">Premium items from verified sellers</p>
+            </div>
+            
+            <div class="auctions-grid" id="home2AuctionsGrid">
+                <!-- Auctions will be loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="home2-categories-dark">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title text-white">Explore Categories</h2>
+                <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8);">Browse our premium collection</p>
+            </div>
+            
+            <div class="home2-category-grid">
+                <div class="home2-category-item animate-fade-in">
+                    <div class="home2-category-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="home2-category-name">Electronics</div>
+                    <div class="home2-category-count">2,456 items</div>
+                </div>
+                
+                <div class="home2-category-item animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="home2-category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="home2-category-name">Vehicles</div>
+                    <div class="home2-category-count">892 items</div>
+                </div>
+                
+                <div class="home2-category-item animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="home2-category-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="home2-category-name">Art</div>
+                    <div class="home2-category-count">1,234 items</div>
+                </div>
+                
+                <div class="home2-category-item animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="home2-category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="home2-category-name">Jewelry</div>
+                    <div class="home2-category-count">567 items</div>
+                </div>
+                
+                <div class="home2-category-item animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="home2-category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="home2-category-name">Home</div>
+                    <div class="home2-category-count">3,456 items</div>
+                </div>
+                
+                <div class="home2-category-item animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="home2-category-icon">
+                        <i class="fas fa-football-ball"></i>
+                    </div>
+                    <div class="home2-category-name">Sports</div>
+                    <div class="home2-category-count">789 items</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="home2-features-dark">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title text-white">Why Choose AuctionHub</h2>
+                <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8);">Experience the future of online auctions</p>
+            </div>
+            
+            <div class="home2-feature-grid">
+                <div class="home2-feature-item animate-fade-in">
+                    <div class="home2-feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="home2-feature-content">
+                        <h3>Secure Platform</h3>
+                        <p>Bank-level security and encryption to protect your transactions and personal information at all times.</p>
+                    </div>
+                </div>
+                
+                <div class="home2-feature-item animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="home2-feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="home2-feature-content">
+                        <h3>Lightning Fast</h3>
+                        <p>Real-time bidding with instant updates and notifications ensuring you never miss a winning opportunity.</p>
+                    </div>
+                </div>
+                
+                <div class="home2-feature-item animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="home2-feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="home2-feature-content">
+                        <h3>Premium Items</h3>
+                        <p>Curated selection of high-quality items from verified sellers and trusted sources worldwide.</p>
+                    </div>
+                </div>
+                
+                <div class="home2-feature-item animate-fade-in" style="animation-delay: 0.6s;">
+                    <div class="home2-feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="home2-feature-content">
+                        <h3>24/7 Support</h3>
+                        <p>Round-the-clock customer support to assist you with any questions or concerns you may have.</p>
+                    </div>
+                </div>
+                
+                <div class="home2-feature-item animate-fade-in" style="animation-delay: 0.8s;">
+                    <div class="home2-feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="home2-feature-content">
+                        <h3>Mobile Optimized</h3>
+                        <p>Seamless experience across all devices with our responsive design and dedicated mobile app.</p>
+                    </div>
+                </div>
+                
+                <div class="home2-feature-item animate-fade-in" style="animation-delay: 1s;">
+                    <div class="home2-feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="home2-feature-content">
+                        <h3>Market Insights</h3>
+                        <p>Advanced analytics and market trends to help you make informed bidding decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="home2-cta-dark">
+        <div class="container">
+            <div class="animate-fade-in">
+                <h2>Ready to Join the Elite?</h2>
+                <p>Start your premium auction experience today</p>
+                <div class="home2-hero-buttons">
+                    <button class="btn-glow" onclick="openModal('register')">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    <button class="btn-outline-glow" onclick="openModal('vendor-register')">
+                        <i class="fas fa-store"></i> Start Selling
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gavel"></i>
+                        <span>AuctionHub</span>
+                    </div>
+                    <p>Your trusted online auction platform for unique finds and great deals.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="auctions.html">Auctions</a></li>
+                        <li><a href="vendor/dashboard.html">Sell</a></li>
+                        <li><a href="auth/profile.html">Profile</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            if (!particlesContainer) return;
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Animate stats counter
+        function animateStats() {
+            const stats = document.querySelectorAll('.home2-stat-number');
+            
+            stats.forEach(stat => {
+                const target = parseInt(stat.dataset.target);
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.textContent = Math.floor(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        stat.textContent = target.toLocaleString();
+                    }
+                };
+                
+                // Start animation when element is in view
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCounter();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                });
+                
+                observer.observe(stat);
+            });
+        }
+
+        // Load sample auctions for home2
+        function loadHome2Auctions() {
+            const home2Auctions = [
+                {
+                    id: 1,
+                    title: 'Luxury Swiss Watch Collection',
+                    currentBid: 45000,
+                    bids: 67,
+                    watchers: 2341,
+                    timeLeft: '01:45:30',
+                    image: 'home2-luxury-watch-collection-789',
+                    category: 'electronics'
+                },
+                {
+                    id: 2,
+                    title: 'Vintage Ferrari 250 GT',
+                    currentBid: 2500000,
+                    bids: 23,
+                    watchers: 5678,
+                    timeLeft: '03:12:15',
+                    image: 'home2-ferrari-vintage-456',
+                    category: 'vehicles'
+                },
+                {
+                    id: 3,
+                    title: 'Modern Art Masterpiece',
+                    currentBid: 125000,
+                    bids: 34,
+                    watchers: 1234,
+                    timeLeft: '02:30:45',
+                    image: 'home2-modern-art-masterpiece-123',
+                    category: 'art'
+                },
+                {
+                    id: 4,
+                    title: 'Diamond Necklace Collection',
+                    currentBid: 78000,
+                    bids: 45,
+                    watchers: 3456,
+                    timeLeft: '04:20:00',
+                    image: 'home2-diamond-necklace-789',
+                    category: 'jewelry'
+                }
+            ];
+
+            const auctionsGrid = document.getElementById('home2AuctionsGrid');
+            if (auctionsGrid && auctionHub) {
+                auctionsGrid.innerHTML = home2Auctions.map(auction => `
+                    <div class="home2-auction-card animate-fade-in">
+                        <div class="home2-auction-image">
+                            <img src="https://i.pinimg.com/736x/3c/c5/fe/3cc5fe1bc0ef5c1059378fece0304e65.jpg" alt="${auction.title}">
+                            <div class="home2-auction-overlay">${auction.timeLeft}</div>
+                        </div>
+                        <div class="home2-auction-details">
+                            <h3 class="home2-auction-title">${auction.title}</h3>
+                            <div class="home2-auction-info">
+                                <div>
+                                    <div class="home2-bid-amount">$${auction.currentBid.toLocaleString()}</div>
+                                    <div class="home2-bid-info">
+                                        <div>${auction.bids} bids</div>
+                                        <div>${auction.watchers} watching</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-block" onclick="placeBid(${auction.id})">
+                                <i class="fas fa-gavel"></i> Place Bid
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Initialize home2 specific features
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            animateStats();
+            loadHome2Auctions();
+        });
+    </script>
+</body>
+</html>

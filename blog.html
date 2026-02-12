@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - AuctionHub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Blog Page Specific Styles */
+        .blog-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 6rem 0 4rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .blog-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .blog-hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 1;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .blog-content {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .blog-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .blog-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .blog-post {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .blog-post:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-post-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .blog-post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .blog-post:hover .blog-post-image img {
+            transform: scale(1.1);
+        }
+
+        .blog-post-content {
+            padding: 2rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .blog-meta i {
+            color: #007bff;
+        }
+
+        .blog-post h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .blog-post h2 a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .blog-post h2 a:hover {
+            color: #007bff;
+        }
+
+        .blog-excerpt {
+            color: #2c2c2c;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .blog-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-tag {
+            background: #e9ecef;
+            color: #666;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .blog-tag:hover {
+            background: #007bff;
+            color: white;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: gap 0.3s ease;
+        }
+
+        .read-more:hover {
+            gap: 1rem;
+        }
+
+        .blog-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-widget {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-widget h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .search-box button:hover {
+            background: #0056b3;
+        }
+
+        .categories-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .categories-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+
+        .categories-list a {
+            color: #2c2c2c;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 400;
+        }
+
+        .categories-list a:hover {
+            color: #007bff;
+        }
+
+        .category-count {
+            background: #e9ecef;
+            color: #666;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .recent-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .recent-post {
+            display: flex;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .recent-post:last-child {
+            border-bottom: none;
+        }
+
+        .recent-post-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .recent-post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recent-post-content h4 {
+            margin: 0 0 0.25rem 0;
+            font-size: 0.9rem;
+            color: #1a1a1a;
+        }
+
+        .recent-post-content h4 a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .recent-post-content h4 a:hover {
+            color: #007bff;
+        }
+
+        .recent-post-content p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: #2c2c2c;
+        }
+
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag-cloud-item {
+            background: #f8f9fa;
+            color: #666;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .tag-cloud-item:hover {
+            background: #007bff;
+            color: white;
+        }
+
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .newsletter-form input {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 0.75rem;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            background: #0056b3;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .pagination a {
+            padding: 0.75rem 1rem;
+            background: white;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .pagination a:hover,
+        .pagination a.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        @media (max-width: 768px) {
+            .blog-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .blog-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .blog-post h2 {
+                font-size: 1.5rem;
+            }
+
+            .recent-post {
+                flex-direction: column;
+            }
+
+            .recent-post-image {
+                width: 100%;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gavel"></i>
+                <span>AuctionHub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="home1.html" class="nav-link">Home 1</a>
+                <a href="home2.html" class="nav-link">Home 2</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="blog.html" class="nav-link active">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="blog-hero">
+        <div class="container">
+            <div class="animate-fade-in">
+                <h1>AuctionHub Blog</h1>
+                <p>Tips, trends, and insights for auction enthusiasts and sellers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="blog-content">
+        <div class="container">
+            <div class="blog-layout">
+                <!-- Main Blog Content -->
+                <div class="blog-main">
+                    <article class="blog-post animate-fade-in">
+                        <div class="blog-post-image">
+                            <img src="https://picsum.photos/seed/blog-auction-tips-789/800/250" alt="Auction Tips">
+                        </div>
+                        <div class="blog-post-content">
+                            <div class="blog-meta">
+                                <span><i class="fas fa-calendar"></i> March 15, 2024</span>
+                                <span><i class="fas fa-user"></i> Sarah Johnson</span>
+                                <span><i class="fas fa-comments"></i> 24 Comments</span>
+                            </div>
+                            <h2><a href="#">10 Essential Tips for Winning Online Auctions</h2>
+                            <p class="blog-excerpt">Master the art of online bidding with these proven strategies. From timing your bids perfectly to understanding auction psychology, learn how to increase your chances of winning the items you want...</p>
+                            <div class="blog-tags">
+                                <a href="#" class="blog-tag">Bidding Tips</a>
+                                <a href="#" class="blog-tag">Strategy</a>
+                                <a href="#" class="blog-tag">Winning</a>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-post animate-fade-in" style="animation-delay: 0.2s;">
+                        <div class="blog-post-image">
+                            <img src="https://picsum.photos/seed/blog-selling-guide-456/800/250" alt="Selling Guide">
+                        </div>
+                        <div class="blog-post-content">
+                            <div class="blog-meta">
+                                <span><i class="fas fa-calendar"></i> March 12, 2024</span>
+                                <span><i class="fas fa-user"></i> Mike Chen</span>
+                                <span><i class="fas fa-comments"></i> 18 Comments</span>
+                            </div>
+                            <h2><a href="#">Complete Guide to Selling on Auction Platforms</h2>
+                            <p class="blog-excerpt">Everything you need to know to become a successful online seller. From creating compelling listings to managing shipping and customer service, this comprehensive guide covers it all...</p>
+                            <div class="blog-tags">
+                                <a href="#" class="blog-tag">Selling</a>
+                                <a href="#" class="blog-tag">Guide</a>
+                                <a href="#" class="blog-tag">Success</a>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-post animate-fade-in" style="animation-delay: 0.4s;">
+                        <div class="blog-post-image">
+                            <img src="https://picsum.photos/seed/blog-collecting-investment-123/800/250" alt="Collecting Investment">
+                        </div>
+                        <div class="blog-post-content">
+                            <div class="blog-meta">
+                                <span><i class="fas fa-calendar"></i> March 10, 2024</span>
+                                <span><i class="fas fa-user"></i> Lisa Wang</span>
+                                <span><i class="fas fa-comments"></i> 32 Comments</span>
+                            </div>
+                            <h2><a href="#">Collecting as an Investment: What You Need to Know</h2>
+                            <p class="blog-excerpt">Explore the world of collectible investments and learn how to build a valuable collection. From rare coins to vintage watches, discover which items have the best investment potential...</p>
+                            <div class="blog-tags">
+                                <a href="#" class="blog-tag">Investment</a>
+                                <a href="#" class="blog-tag">Collecting</a>
+                                <a href="#" class="blog-tag">Finance</a>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-post animate-fade-in" style="animation-delay: 0.6s;">
+                        <div class="blog-post-image">
+                            <img src="https://picsum.photos/seed/blog-authentication-guide-789/800/250" alt="Authentication Guide">
+                        </div>
+                        <div class="blog-post-content">
+                            <div class="blog-meta">
+                                <span><i class="fas fa-calendar"></i> March 8, 2024</span>
+                                <span><i class="fas fa-user"></i> John Smith</span>
+                                <span><i class="fas fa-comments"></i> 15 Comments</span>
+                            </div>
+                            <h2><a href="#">How to Authenticate High-Value Auction Items</h2>
+                            <p class="blog-excerpt">Protect yourself from fakes and forgeries with this comprehensive authentication guide. Learn the red flags to watch for and when to seek professional verification...</p>
+                            <div class="blog-tags">
+                                <a href="#" class="blog-tag">Authentication</a>
+                                <a href="#" class="blog-tag">Security</a>
+                                <a href="#" class="blog-tag">Protection</a>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-post animate-fade-in" style="animation-delay: 0.8s;">
+                        <div class="blog-post-image">
+                            <img src="https://picsum.photos/seed/blog-mobile-bidding-456/800/250" alt="Mobile Bidding">
+                        </div>
+                        <div class="blog-post-content">
+                            <div class="blog-meta">
+                                <span><i class="fas fa-calendar"></i> March 5, 2024</span>
+                                <span><i class="fas fa-user"></i> Sarah Johnson</span>
+                                <span><i class="fas fa-comments"></i> 21 Comments</span>
+                            </div>
+                            <h2><a href="#">The Rise of Mobile Auction Bidding: Trends and Tips</h2>
+                            <p class="blog-excerpt">Discover how mobile technology is transforming the auction industry. Learn the best practices for bidding on the go and the tools that give you an edge...</p>
+                            <div class="blog-tags">
+                                <a href="#" class="blog-tag">Mobile</a>
+                                <a href="#" class="blog-tag">Technology</a>
+                                <a href="#" class="blog-tag">Trends</a>
+                            </div>
+                            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- Pagination Removed -->
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="blog-sidebar">
+                    <!-- Search Widget -->
+                    <div class="sidebar-widget animate-fade-in">
+                        <h3 class="section-title">Search</h3>
+                        <div class="search-box">
+                            <input type="text" placeholder="Search articles...">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Categories Widget -->
+                    <div class="sidebar-widget animate-fade-in" style="animation-delay: 0.2s;">
+                        <h3 class="section-title">Categories</h3>
+                        <ul class="categories-list">
+                            <li>
+                                <a href="#">Bidding Tips</a>
+                                <span class="category-count">12</span>
+                            </li>
+                            <li>
+                                <a href="#">Selling Guide</a>
+                                <span class="category-count">8</span>
+                            </li>
+                            <li>
+                                <a href="#">Investment</a>
+                                <span class="category-count">6</span>
+                            </li>
+                            <li>
+                                <a href="#">Authentication</a>
+                                <span class="category-count">4</span>
+                            </li>
+                            <li>
+                                <a href="#">Technology</a>
+                                <span class="category-count">7</span>
+                            </li>
+                            <li>
+                                <a href="#">Market Trends</a>
+                                <span class="category-count">9</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Recent Posts Widget -->
+                    <div class="sidebar-widget animate-fade-in" style="animation-delay: 0.4s;">
+                        <h3 class="section-title">Recent Posts</h3>
+                        <div class="recent-posts">
+                            <div class="recent-post">
+                                <div class="recent-post-image">
+                                    <img src="https://picsum.photos/seed/recent-post-1-789/60/60" alt="Recent Post">
+                                </div>
+                                <div class="recent-post-content">
+                                    <h4><a href="#">Understanding Auction Psychology</a></h4>
+                                    <p>2 days ago</p>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <div class="recent-post-image">
+                                    <img src="https://picsum.photos/seed/recent-post-2-456/60/60" alt="Recent Post">
+                                </div>
+                                <div class="recent-post-content">
+                                    <h4><a href="#">Best Times to Place Bids</a></h4>
+                                    <p>4 days ago</p>
+                                </div>
+                            </div>
+                            <div class="recent-post">
+                                <div class="recent-post-image">
+                                    <img src="https://picsum.photos/seed/recent-post-3-123/60/60" alt="Recent Post">
+                                </div>
+                                <div class="recent-post-content">
+                                    <h4><a href="#">Shipping Tips for Sellers</a></h4>
+                                    <p>1 week ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tags Cloud Widget -->
+                    <div class="sidebar-widget animate-fade-in" style="animation-delay: 0.6s;">
+                        <h3 class="section-title">Popular Tags</h3>
+                        <div class="tags-cloud">
+                            <a href="#" class="tag-cloud-item">Bidding</a>
+                            <a href="#" class="tag-cloud-item">Selling</a>
+                            <a href="#" class="tag-cloud-item">Tips</a>
+                            <a href="#" class="tag-cloud-item">Strategy</a>
+                            <a href="#" class="tag-cloud-item">Investment</a>
+                            <a href="#" class="tag-cloud-item">Guide</a>
+                            <a href="#" class="tag-cloud-item">Mobile</a>
+                            <a href="#" class="tag-cloud-item">Security</a>
+                            <a href="#" class="tag-cloud-item">Trends</a>
+                            <a href="#" class="tag-cloud-item">Success</a>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="sidebar-widget animate-fade-in" style="animation-delay: 0.8s;">
+                        <h3 class="section-title">Subscribe to Newsletter</h3>
+                        <p style="color: #666; margin-bottom: 1rem;">Get the latest auction tips and trends delivered to your inbox</p>
+                        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">Subscribe</button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content text-center">
+                <h2>Ready to Start Bidding?</h2>
+                <p>Join thousands of users finding great deals on AuctionHub</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large" onclick="openModal('register')">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="openModal('vendor-register')">
+                        <i class="fas fa-store"></i> Become a Seller
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gavel"></i>
+                        <span>AuctionHub</span>
+                    </div>
+                    <p>Your trusted online auction platform for unique finds and great deals.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="home1.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Newsletter subscription
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            
+            // Show success message
+            if (window.showNotification) {
+                window.showNotification('Successfully subscribed to newsletter!', 'success');
+            } else {
+                alert('Successfully subscribed to newsletter!');
+            }
+            
+            // Clear form
+            event.target.reset();
+        }
+
+        // Search functionality
+        document.querySelector('.search-box button')?.addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-box input').value;
+            if (searchTerm) {
+                if (window.showNotification) {
+                    window.showNotification(`Searching for: ${searchTerm}`, 'info');
+                }
+            }
+        });
+
+        // Search on Enter key
+        document.querySelector('.search-box input')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const searchTerm = this.value;
+                if (searchTerm) {
+                    if (window.showNotification) {
+                        window.showNotification(`Searching for: ${searchTerm}`, 'info');
+                    }
+                }
+            }
+        });
+
+        // Blog pagination functionality removed
+    </script>
+</body>
+</html>

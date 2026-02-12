@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Dashboard - AuctionHub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    <link rel="stylesheet" href="../assets/css/vendor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gavel"></i>
+                <span>AuctionHub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../auctions.html" class="nav-link">Auctions</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="../auth/profile.html" class="nav-link">Profile</a>
+            </div>
+            <div class="nav-actions">
+                <div class="user-menu">
+                    <button class="user-avatar" onclick="toggleUserMenu()">
+                        <img src="https://picsum.photos/seed/vendor-dashboard-user-123/40/40" alt="User">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="../auth/profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Vendor Dashboard -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <div class="dashboard-sidebar">
+                    <div class="sidebar-card">
+                        <div class="vendor-info">
+                            <div class="vendor-avatar">
+                                <img src="https://picsum.photos/seed/vendor-store-logo-456/80/80" alt="Store">
+                            </div>
+                            <div class="vendor-details">
+                                <h3>TechGadgets Pro</h3>
+                                <p>Verified Vendor</p>
+                                <div class="vendor-rating">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                    </div>
+                                    <span>4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-menu">
+                            <a href="#overview" class="menu-item active" onclick="showSection('overview')">
+                                <i class="fas fa-chart-line"></i> Overview
+                            </a>
+                            <a href="#listings" class="menu-item" onclick="showSection('listings')">
+                                <i class="fas fa-box"></i> My Listings
+                            </a>
+                            <a href="#orders" class="menu-item" onclick="showSection('orders')">
+                                <i class="fas fa-shopping-bag"></i> Orders
+                            </a>
+                            <a href="#analytics" class="menu-item" onclick="showSection('analytics')">
+                                <i class="fas fa-chart-bar"></i> Analytics
+                            </a>
+                            <a href="#customers" class="menu-item" onclick="showSection('customers')">
+                                <i class="fas fa-users"></i> Customers
+                            </a>
+                            <a href="#settings" class="menu-item" onclick="showSection('settings')">
+                                <i class="fas fa-cog"></i> Store Settings
+                            </a>
+                            <a href="#kyc" class="menu-item" onclick="showSection('kyc')">
+                                <i class="fas fa-shield-alt"></i> Verification
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="dashboard-content">
+                    <!-- Overview Section -->
+                    <div class="content-section active" id="overview">
+                        <div class="section-header">
+                            <h3>Dashboard Overview</h3>
+                            <p>Your store performance at a glance</p>
+                        </div>
+                        
+                        <!-- Stats Cards -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>$45,678</h4>
+                                    <p>Total Revenue</p>
+                                    <span class="stat-change positive">+12.5%</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>156</h4>
+                                    <p>Active Listings</p>
+                                    <span class="stat-change positive">+8 this week</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>89</h4>
+                                    <p>Total Orders</p>
+                                    <span class="stat-change positive">+15 this month</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h4>1,234</h4>
+                                    <p>Customers</p>
+                                    <span class="stat-change positive">+23 this month</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="activity-section">
+                            <h4>Recent Activity</h4>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-gavel"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>New bid on <strong>Vintage Rolex Submariner</strong></p>
+                                        <span class="activity-time">2 hours ago</span>
+                                    </div>
+                                    <div class="activity-amount">$2,450</div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-shopping-bag"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>Order completed for <strong>MacBook Pro 16"</strong></p>
+                                        <span class="activity-time">5 hours ago</span>
+                                    </div>
+                                    <div class="activity-amount">$2,800</div>
+                                </div>
+                                
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="activity-details">
+                                        <p>New review from <strong>Sarah Johnson</strong></p>
+                                        <span class="activity-time">1 day ago</span>
+                                    </div>
+                                    <div class="activity-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <h4>Quick Actions</h4>
+                            <div class="action-buttons">
+                                <button class="btn btn-primary" onclick="showSection('listings')">
+                                    <i class="fas fa-plus"></i> Add New Listing
+                                </button>
+                                <button class="btn btn-outline" onclick="showSection('orders')">
+                                    <i class="fas fa-eye"></i> View Orders
+                                </button>
+                                <button class="btn btn-outline" onclick="showSection('analytics')">
+                                    <i class="fas fa-chart-bar"></i> View Analytics
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Listings Section -->
+                    <div class="content-section" id="listings">
+                        <div class="section-header">
+                            <h3>My Listings</h3>
+                            <p>Manage your auction listings</p>
+                            <button class="btn btn-primary" onclick="addNewListing()">
+                                <i class="fas fa-plus"></i> Add New Listing
+                            </button>
+                        </div>
+                        
+                        <div class="listings-filters">
+                            <select class="filter-select" onchange="filterListings(this.value)">
+                                <option value="all">All Listings</option>
+                                <option value="active">Active</option>
+                                <option value="ended">Ended</option>
+                                <option value="draft">Draft</option>
+                            </select>
+                        </div>
+                        
+                        <div class="listings-grid">
+                            <div class="listing-card">
+                                <div class="listing-image">
+                                    <img src="https://picsum.photos/seed/vendor-rolex-listing-789/200/150" alt="Product">
+                                    <div class="listing-status active">Active</div>
+                                </div>
+                                <div class="listing-details">
+                                    <h4>Vintage Rolex Submariner</h4>
+                                    <p>Current bid: <strong>$2,450</strong></p>
+                                    <p>Time left: <strong>2h 15m</strong></p>
+                                    <p>Bids: <strong>12</strong></p>
+                                    <div class="listing-actions">
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-outline">View</button>
+                                        <button class="btn btn-sm btn-danger">End</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="listing-card">
+                                <div class="listing-image">
+                                    <img src="https://picsum.photos/seed/vendor-macbook-listing-456/200/150" alt="Product">
+                                    <div class="listing-status active">Active</div>
+                                </div>
+                                <div class="listing-details">
+                                    <h4>MacBook Pro 16" M2 Max</h4>
+                                    <p>Current bid: <strong>$2,800</strong></p>
+                                    <p>Time left: <strong>5h 30m</strong></p>
+                                    <p>Bids: <strong>8</strong></p>
+                                    <div class="listing-actions">
+                                        <button class="btn btn-sm btn-primary">Edit</button>
+                                        <button class="btn btn-sm btn-outline">View</button>
+                                        <button class="btn btn-sm btn-danger">End</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div class="content-section" id="orders">
+                        <div class="section-header">
+                            <h3>Orders</h3>
+                            <p>Manage customer orders and shipments</p>
+                        </div>
+                        
+                        <div class="orders-filters">
+                            <button class="filter-btn active" data-filter="all">All Orders</button>
+                            <button class="filter-btn" data-filter="pending">Pending</button>
+                            <button class="filter-btn" data-filter="processing">Processing</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                        
+                        <div class="orders-list">
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div>
+                                        <h4>Order #12345</h4>
+                                        <p>Customer: Sarah Johnson</p>
+                                    </div>
+                                    <div class="order-status processing">Processing</div>
+                                </div>
+                                <div class="order-items">
+                                    <div class="order-item">
+                                        <img src="https://picsum.photos/seed/order-rolex-789/60/60" alt="Product">
+                                        <div class="item-details">
+                                            <h5>Vintage Rolex Submariner</h5>
+                                            <p>Final bid: $2,450</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="order-actions">
+                                    <button class="btn btn-sm btn-primary">Mark Shipped</button>
+                                    <button class="btn btn-sm btn-outline">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Section -->
+                    <div class="content-section" id="analytics">
+                        <div class="section-header">
+                            <h3>Analytics</h3>
+                            <p>Track your store performance</p>
+                        </div>
+                        
+                        <div class="analytics-grid">
+                            <div class="chart-card">
+                                <h4>Revenue Overview</h4>
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-line"></i>
+                                    <p>Revenue chart would be displayed here</p>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-card">
+                                <h4>Top Products</h4>
+                                <div class="top-products">
+                                    <div class="product-item">
+                                        <span>Vintage Rolex Submariner</span>
+                                        <span>$12,450</span>
+                                    </div>
+                                    <div class="product-item">
+                                        <span>MacBook Pro 16"</span>
+                                        <span>$8,900</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Section -->
+                    <div class="content-section" id="customers">
+                        <div class="section-header">
+                            <h3>Customers</h3>
+                            <p>Manage your customer relationships</p>
+                        </div>
+                        
+                        <div class="customers-list">
+                            <div class="customer-card">
+                                <div class="customer-avatar">
+                                    <img src="https://picsum.photos/seed/customer-sarah-789/50/50" alt="Customer">
+                                </div>
+                                <div class="customer-info">
+                                    <h4>Sarah Johnson</h4>
+                                    <p>sarah.j@email.com</p>
+                                    <p>Total orders: 3</p>
+                                </div>
+                                <div class="customer-actions">
+                                    <button class="btn btn-sm btn-outline">View Orders</button>
+                                    <button class="btn btn-sm btn-outline">Send Message</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Store Settings Section -->
+                    <div class="content-section" id="settings">
+                        <div class="section-header">
+                            <h3>Store Settings</h3>
+                            <p>Configure your store preferences</p>
+                        </div>
+                        
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label for="storeName">Store Name</label>
+                                <input type="text" id="storeName" value="TechGadgets Pro">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="storeDescription">Store Description</label>
+                                <textarea id="storeDescription" rows="4">Premium electronics and gadgets auction specialist</textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="storeEmail">Store Email</label>
+                                <input type="email" id="storeEmail" value="support@techgadgetspro.com">
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+
+                    <!-- KYC/Verification Section -->
+                    <div class="content-section" id="kyc">
+                        <div class="section-header">
+                            <h3>Business Verification</h3>
+                            <p>Complete verification to increase buyer trust</p>
+                        </div>
+                        
+                        <div class="verification-status">
+                            <div class="status-item">
+                                <div class="status-icon pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="status-info">
+                                    <h4>Business Documents</h4>
+                                    <p>Under review</p>
+                                </div>
+                            </div>
+                            
+                            <div class="status-item">
+                                <div class="status-icon completed">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="status-info">
+                                    <h4>Email Verification</h4>
+                                    <p>Completed</p>
+                                </div>
+                            </div>
+                            
+                            <div class="status-item">
+                                <div class="status-icon pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="status-info">
+                                    <h4>Phone Verification</h4>
+                                    <p>Pending</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary">Complete Verification</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/vendor.js"></script>
+</body>
+</html>

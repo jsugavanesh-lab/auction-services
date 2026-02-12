@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auctions - AuctionHub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Auctions Page Specific Styles */
+        .auctions-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 6rem 0 4rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .auctions-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .auctions-hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 1;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-weight: 500;
+        }
+
+        .auctions-hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 1;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-weight: 500;
+        }
+
+        .auctions-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .auctions-hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .auctions-content {
+            padding: 3rem 0;
+            background: #f8f9fa;
+        }
+
+        .auctions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .auctions-title {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .auctions-stats {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #007bff;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            font-weight: 500;
+        }
+
+        .filters-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .filters-title {
+            font-size: 1.3rem;
+            color: #1a1a1a;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+
+        /* Additional prominent headings styling */
+        .prominent-heading {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #007bff;
+            text-shadow: 2px 2px 4px rgba(0,123,255,0.2);
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-left: 4px solid #007bff;
+            background: linear-gradient(90deg, rgba(0,123,255,0.05), transparent);
+        }
+
+        .prominent-subtitle {
+            font-size: 1.1rem;
+            color: #2c2c2c;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .clear-filters {
+            color: #007bff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .clear-filters:hover {
+            color: #0056b3;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #1a1a1a;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .price-range {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .price-range input {
+            flex: 1;
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-chip {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .category-chip:hover {
+            background: #e9ecef;
+        }
+
+        .category-chip.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .sort-options {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .sort-select {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .view-btn {
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .auctions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .auction-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid #e9ecef;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .auction-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+            border-color: #007bff;
+        }
+
+        .auction-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .auction-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .auction-card:hover .auction-image img {
+            transform: scale(1.1);
+        }
+
+        .auction-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #28a745;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .auction-badge.featured {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .auction-badge.ending {
+            background: #dc3545;
+        }
+
+        .auction-timer {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .watchlist-btn {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .watchlist-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .watchlist-btn.active {
+            background: #dc3545;
+            color: white;
+        }
+
+        .auction-details {
+            padding: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auction-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .auction-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .auction-title a:hover {
+            color: #007bff;
+        }
+
+        .auction-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .auction-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .current-bid {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #007bff;
+        }
+
+        .bid-info {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .auction-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-bid {
+            flex: 1;
+            padding: 0.75rem;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-bid:hover {
+            background: #0056b3;
+        }
+
+        .btn-view {
+            padding: 0.75rem 1rem;
+            background: #f8f9fa;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view:hover {
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .pagination-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0.5rem 1rem;
+            margin: 0 0.25rem;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pagination-link:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,123,255,0.2);
+        }
+
+        .pagination-current {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0.5rem 1rem;
+            margin: 0 0.25rem;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: default;
+        }
+
+        .pagination-ellipsis {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .pagination a {
+            padding: 0.75rem 1rem;
+            background: white;
+            color: #666;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .pagination a:hover,
+        .pagination a.active {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .auctions-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .auctions-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .auctions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sort-options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gavel"></i>
+                <span>AuctionHub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="home1.html" class="nav-link">Home 1</a>
+                <a href="home2.html" class="nav-link">Home 2</a>
+                <a href="auctions.html" class="nav-link active">Auctions</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="auctions-hero">
+        <div class="container">
+            <div class="animate-fade-in">
+                <h1>Live Auctions</h1>
+                <p>Browse and bid on amazing items from verified sellers worldwide</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auctions Content -->
+    <section class="auctions-content">
+        <div class="container">
+            <!-- Auctions Header -->
+            <div class="auctions-header animate-slide-in">
+                <h2 class="section-title auctions-title">All Auctions</h2>
+                <div class="auctions-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1,234</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">456</div>
+                        <div class="stat-label">Ending Soon</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">New Today</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filters-section animate-scale-in">
+                <div class="filters-header">
+                    <h3 class="section-title filters-title">Filters</h3>
+                    <a href="#" class="clear-filters" onclick="clearFilters()">Clear all</a>
+                </div>
+                
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <div class="category-filters">
+                            <div class="category-chip active" onclick="toggleCategory(this, 'all')">All</div>
+                            <div class="category-chip" onclick="toggleCategory(this, 'electronics')">Electronics</div>
+                            <div class="category-chip" onclick="toggleCategory(this, 'vehicles')">Vehicles</div>
+                            <div class="category-chip" onclick="toggleCategory(this, 'art')">Art</div>
+                            <div class="category-chip" onclick="toggleCategory(this, 'fashion')">Fashion</div>
+                            <div class="category-chip" onclick="toggleCategory(this, 'home')">Home</div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <div class="price-range">
+                            <input type="number" placeholder="Min" id="minPrice" onchange="applyFilters()">
+                            <span>-</span>
+                            <input type="number" placeholder="Max" id="maxPrice" onchange="applyFilters()">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Condition</label>
+                        <select id="conditionFilter" onchange="applyFilters()">
+                            <option value="">All Conditions</option>
+                            <option value="new">New</option>
+                            <option value="like-new">Like New</option>
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Sort By</label>
+                        <select id="sortFilter" onchange="applyFilters()">
+                            <option value="ending-soon">Ending Soon</option>
+                            <option value="newest">Newest First</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="most-bids">Most Bids</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="sort-options">
+                    <span>View:</span>
+                    <div class="view-toggle">
+                        <button class="view-btn active" onclick="setView('grid')">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" onclick="setView('list')">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Auctions Grid -->
+            <div class="auctions-grid" id="auctionsGrid">
+                <!-- Auction cards will be loaded by JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="paginationContainer">
+                <!-- Pagination will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content text-center">
+                <h2>Can't Find What You're Looking For?</h2>
+                <p>Set up alerts for items you're interested in and get notified when they're listed</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large" onclick="openModal('register')">
+                        <i class="fas fa-bell"></i> Set Up Alerts
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="openModal('vendor-register')">
+                        <i class="fas fa-store"></i> Sell an Item
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gavel"></i>
+                        <span>AuctionHub</span>
+                    </div>
+                    <p>Your trusted online auction platform for unique finds and great deals.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="home1.html">Home</a></li>
+                        <li><a href="auctions.html">Auctions</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/auctions.js"></script>
+    <script>
+        // Sample auction data
+        const auctionsData = [
+            {
+                id: 1,
+                title: 'Vintage Rolex Submariner 1960',
+                description: 'Original Rolex Submariner from 1960, excellent condition, all original parts',
+                currentBid: 12500,
+                bids: 34,
+                watchers: 892,
+                timeLeft: '02:45:30',
+                image: 'auction-rolex-submariner-789',
+                category: 'electronics',
+                condition: 'excellent',
+                featured: true,
+                endingSoon: false
+            },
+            {
+                id: 2,
+                title: 'MacBook Pro 16" M2 Max',
+                description: 'Latest MacBook Pro with M2 Max chip, 32GB RAM, 1TB SSD',
+                currentBid: 2800,
+                bids: 18,
+                watchers: 456,
+                timeLeft: '05:12:15',
+                image: 'auction-macbook-pro-456',
+                category: 'electronics',
+                condition: 'new',
+                featured: false,
+                endingSoon: false
+            },
+            {
+                id: 3,
+                title: 'Original Abstract Painting',
+                description: 'Large abstract painting by emerging artist, signed and dated',
+                currentBid: 3500,
+                bids: 12,
+                watchers: 234,
+                timeLeft: '01:30:45',
+                image: 'auction-abstract-painting-123',
+                category: 'art',
+                condition: 'excellent',
+                featured: true,
+                endingSoon: true
+            },
+            {
+                id: 4,
+                title: '2020 Tesla Model 3 Performance',
+                description: 'Low mileage Tesla Model 3 Performance, autopilot, premium interior',
+                currentBid: 35000,
+                bids: 45,
+                watchers: 1203,
+                timeLeft: '03:20:00',
+                image: 'auction-tesla-model3-789',
+                category: 'vehicles',
+                condition: 'like-new',
+                featured: false,
+                endingSoon: false
+            },
+            {
+                id: 5,
+                title: 'Designer Handbag Collection',
+                description: 'Collection of 5 authentic designer handbags including Chanel, Louis Vuitton',
+                currentBid: 1200,
+                bids: 8,
+                watchers: 167,
+                timeLeft: '04:15:30',
+                image: 'auction-designer-handbags-456',
+                category: 'fashion',
+                condition: 'very-good',
+                featured: false,
+                endingSoon: false
+            },
+            {
+                id: 6,
+                title: 'Industrial CNC Machine',
+                description: 'Professional grade CNC milling machine, perfect for small workshop',
+                currentBid: 8500,
+                bids: 6,
+                watchers: 89,
+                timeLeft: '06:45:00',
+                image: 'auction-cnc-machine-123',
+                category: 'industrial',
+                condition: 'good',
+                featured: false,
+                endingSoon: false
+            },
+            {
+                id: 7,
+                title: 'Vintage Gibson Les Paul',
+                description: '1978 Gibson Les Paul Custom, all original, excellent playing condition',
+                currentBid: 4500,
+                bids: 23,
+                watchers: 567,
+                timeLeft: '00:45:30',
+                image: 'auction-gibson-lespaul-789',
+                category: 'music',
+                condition: 'good',
+                featured: true,
+                endingSoon: true
+            },
+            {
+                id: 8,
+                title: 'Diamond Engagement Ring',
+                description: '2.5 carat diamond ring, platinum setting, certified',
+                currentBid: 15000,
+                bids: 31,
+                watchers: 892,
+                timeLeft: '02:30:00',
+                image: 'auction-diamond-ring-456',
+                category: 'jewelry',
+                condition: 'excellent',
+                featured: false,
+                endingSoon: false
+            },
+            {
+                id: 9,
+                title: 'Antique Pocket Watch Collection',
+                description: 'Collection of 12 vintage pocket watches from various makers',
+                currentBid: 2300,
+                bids: 15,
+                watchers: 234,
+                timeLeft: '01:15:00',
+                image: 'auction-pocket-watches-123',
+                category: 'collectibles',
+                condition: 'fair',
+                featured: false,
+                endingSoon: true
+            }
+        ];
+
+        let currentFilters = {
+            category: 'all',
+            minPrice: null,
+            maxPrice: null,
+            condition: '',
+            sort: 'ending-soon'
+        };
+
+        let watchlist = [];
+
+        // Load auctions
+        function loadAuctions() {
+            const auctionsGrid = document.getElementById('auctionsGrid');
+            const filteredAuctions = filterAuctions(auctionsData);
+            
+            if (filteredAuctions.length === 0) {
+                auctionsGrid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No auctions found</h3>
+                        <p>Try adjusting your filters or search criteria</p>
+                        <button class="btn btn-primary" onclick="clearFilters()">Clear Filters</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            auctionsGrid.innerHTML = filteredAuctions.map(auction => createAuctionCard(auction)).join('');
+        }
+
+        // Create auction card HTML
+        function createAuctionCard(auction) {
+            const isInWatchlist = watchlist.includes(auction.id);
+            const badgeClass = auction.featured ? 'featured' : auction.endingSoon ? 'ending' : '';
+            const badgeText = auction.featured ? 'Featured' : auction.endingSoon ? 'Ending Soon' : '';
+            
+            return `
+                <div class="auction-card animate-fade-in">
+                    <div class="auction-image">
+                        <img src="https://picsum.photos/seed/${auction.image}/400/250" alt="${auction.title}">
+                        ${badgeClass ? `<div class="auction-badge ${badgeClass}">${badgeText}</div>` : ''}
+                        <div class="auction-timer" data-auction-timer="${auction.id}">${auction.timeLeft}</div>
+                        <button class="watchlist-btn ${isInWatchlist ? 'active' : ''}" onclick="toggleWatchlist(${auction.id})">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="auction-details">
+                        <h3 class="auction-title">
+                            <a href="#auction-${auction.id}">${auction.title}</a>
+                        </h3>
+                        <p class="auction-description">${auction.description}</p>
+                        <div class="auction-meta">
+                            <div class="current-bid">$${auction.currentBid.toLocaleString()}</div>
+                            <div class="bid-info">
+                                <div>${auction.bids} bids</div>
+                                <div>${auction.watchers} watching</div>
+                            </div>
+                        </div>
+                        <div class="auction-actions">
+                            <button class="btn-bid" onclick="placeBid(${auction.id})">
+                                <i class="fas fa-gavel"></i> Place Bid
+                            </button>
+                            <button class="btn-view" onclick="viewAuction(${auction.id})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Filter auctions
+        function filterAuctions(auctions) {
+            let filtered = [...auctions];
+            
+            // Category filter
+            if (currentFilters.category !== 'all') {
+                filtered = filtered.filter(auction => auction.category === currentFilters.category);
+            }
+            
+            // Price filter
+            if (currentFilters.minPrice !== null) {
+                filtered = filtered.filter(auction => auction.currentBid >= currentFilters.minPrice);
+            }
+            if (currentFilters.maxPrice !== null) {
+                filtered = filtered.filter(auction => auction.currentBid <= currentFilters.maxPrice);
+            }
+            
+            // Condition filter
+            if (currentFilters.condition !== '') {
+                filtered = filtered.filter(auction => auction.condition === currentFilters.condition);
+            }
+            
+            // Sort
+            switch (currentFilters.sort) {
+                case 'ending-soon':
+                    filtered.sort((a, b) => {
+                        const timeA = parseTime(a.timeLeft);
+                        const timeB = parseTime(b.timeLeft);
+                        return timeA - timeB;
+                    });
+                    break;
+                case 'price-low':
+                    filtered.sort((a, b) => a.currentBid - b.currentBid);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.currentBid - a.currentBid);
+                    break;
+                case 'most-bids':
+                    filtered.sort((a, b) => b.bids - a.bids);
+                    break;
+            }
+            
+            return filtered;
+        }
+
+        // Parse time string to seconds
+        function parseTime(timeStr) {
+            const parts = timeStr.split(':');
+            return parseInt(parts[0]) * 3600 + parseInt(parts[1]) * 60 + parseInt(parts[2]);
+        }
+
+        // Toggle category filter
+        function toggleCategory(element, category) {
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            element.classList.add('active');
+            currentFilters.category = category;
+            applyFilters();
+        }
+
+        // Apply filters
+        function applyFilters() {
+            currentFilters.minPrice = document.getElementById('minPrice').value ? parseInt(document.getElementById('minPrice').value) : null;
+            currentFilters.maxPrice = document.getElementById('maxPrice').value ? parseInt(document.getElementById('maxPrice').value) : null;
+            currentFilters.condition = document.getElementById('conditionFilter').value;
+            currentFilters.sort = document.getElementById('sortFilter').value;
+            loadAuctions();
+        }
+
+        // Clear filters
+        function clearFilters() {
+            currentFilters = {
+                category: 'all',
+                minPrice: null,
+                maxPrice: null,
+                condition: '',
+                sort: 'ending-soon'
+            };
+            
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('conditionFilter').value = '';
+            document.getElementById('sortFilter').value = 'ending-soon';
+            
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            document.querySelector('.category-chip').classList.add('active');
+            
+            loadAuctions();
+        }
+
+        // Toggle watchlist
+        function toggleWatchlist(auctionId) {
+            const index = watchlist.indexOf(auctionId);
+            if (index > -1) {
+                watchlist.splice(index, 1);
+                showNotification('Removed from watchlist', 'info');
+            } else {
+                watchlist.push(auctionId);
+                showNotification('Added to watchlist', 'success');
+            }
+            loadAuctions();
+        }
+
+        // Place bid
+        function placeBid(auctionId) {
+            if (!window.auctionSystem) {
+                showNotification('Please login to place a bid', 'warning');
+                openModal('login');
+                return;
+            }
+            
+            const auction = auctionsData.find(a => a.id === auctionId);
+            if (auction) {
+                window.auctionSystem.openBidModal(auctionId);
+            }
+        }
+
+        // View auction details
+        function viewAuction(auctionId) {
+            showNotification(`Viewing auction ${auctionId} details`, 'info');
+            // In a real app, this would navigate to the auction detail page
+        }
+
+        // Set view mode
+        function setView(view) {
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const auctionsGrid = document.getElementById('auctionsGrid');
+            if (view === 'list') {
+                auctionsGrid.style.gridTemplateColumns = '1fr';
+            } else {
+                auctionsGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(350px, 1fr))';
+            }
+        }
+
+        // Show notification (fallback if not defined)
+        function showNotification(message, type = 'info') {
+            if (window.showNotification) {
+                window.showNotification(message, type);
+            } else {
+                console.log(`${type.toUpperCase()}: ${message}`);
+            }
+        }
+
+        // Pagination variables
+        let currentPage = 1;
+        const itemsPerPage = 12;
+        const totalPages = Math.ceil(auctionsData.length / itemsPerPage);
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAuctions();
+            
+            // Update timers every second
+            setInterval(() => {
+                document.querySelectorAll('[data-auction-timer]').forEach(timer => {
+                    const timeStr = timer.textContent;
+                    const parts = timeStr.split(':');
+                    let hours = parseInt(parts[0]);
+                    let minutes = parseInt(parts[1]);
+                    let seconds = parseInt(parts[2]);
+                    
+                    seconds--;
+                    if (seconds < 0) {
+                        seconds = 59;
+                        minutes--;
+                    }
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                    }
+                    
+                    const displayHours = hours.toString().padStart(2, '0');
+                    const displayMinutes = minutes.toString().padStart(2, '0');
+                    const displaySeconds = seconds.toString().padStart(2, '0');
+                    
+                    timer.textContent = `${displayHours}:${displayMinutes}:${displaySeconds}`;
+                });
+            }, 1000);
+        });
+        
+        // Generate pagination
+        function generatePagination() {
+            const paginationContainer = document.getElementById('paginationContainer');
+            
+            let paginationHTML = '';
+            
+            // Previous button
+            if (currentPage > 1) {
+                paginationHTML += `<a href="#" onclick="goToPage(${currentPage - 1})" class="pagination-link">Previous</a>`;
+            }
+            
+            // Page numbers
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(totalPages, currentPage + 2);
+            
+            for (let i = startPage; i <= endPage; i++) {
+                if (i === currentPage) {
+                    paginationHTML += `<span class="pagination-current">${i}</span>`;
+                } else {
+                    paginationHTML += `<a href="#" onclick="goToPage(${i})" class="pagination-link">${i}</a>`;
+                }
+            }
+            
+            // Ellipsis for long page ranges
+            if (currentPage + 2 < totalPages) {
+                paginationHTML += '<span class="pagination-ellipsis">...</span>';
+            }
+            
+            // Next button
+            if (currentPage < totalPages) {
+                paginationHTML += `<a href="#" onclick="goToPage(${currentPage + 1})" class="pagination-link">Next</a>`;
+            }
+            
+            paginationContainer.innerHTML = paginationHTML;
+        }
+        
+        // Navigate to specific page
+        function goToPage(page) {
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                loadAuctions();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        // Update loadAuctions function to include pagination
+        function loadAuctions() {
+            const auctionsGrid = document.getElementById('auctionsGrid');
+            
+            // Apply pagination to filtered auctions
+            const filteredAuctions = filterAuctions(auctionsData);
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedAuctions = filteredAuctions.slice(startIndex, endIndex);
+            
+            if (paginatedAuctions.length === 0) {
+                auctionsGrid.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No auctions found</h3>
+                        <p>Try adjusting your filters or search criteria</p>
+                        <button class="btn btn-primary" onclick="clearFilters()">Clear Filters</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            auctionsGrid.innerHTML = paginatedAuctions.map(auction => createAuctionCard(auction)).join('');
+            
+            // Generate pagination
+            generatePagination();
+        }
+    </script>
+</body>
+</html>

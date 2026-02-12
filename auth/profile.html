@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - AuctionHub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gavel"></i>
+                <span>AuctionHub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="../auctions.html" class="nav-link">Auctions</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="profile.html" class="nav-link active">Profile</a>
+            </div>
+            <div class="nav-actions">
+                <div class="user-menu">
+                    <button class="user-avatar" onclick="toggleUserMenu()">
+                        <img src="https://picsum.photos/seed/profile-main-789/40/40" alt="User">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-layout">
+                <!-- Profile Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <img src="https://picsum.photos/seed/profile-avatar-789/150/150" alt="Profile">
+                                <button class="avatar-edit" onclick="changeAvatar()">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="profileName">John Doe</h2>
+                                <p id="profileEmail">john.doe@example.com</p>
+                                <div class="profile-badges">
+                                    <span class="badge badge-verified">
+                                        <i class="fas fa-check-circle"></i> Verified
+                                    </span>
+                                    <span class="badge badge-role" id="userRoleBadge">Buyer</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-value">24</span>
+                                <span class="stat-label">Active Bids</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">156</span>
+                                <span class="stat-label">Items Won</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value">4.8</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-menu">
+                            <a href="#personal-info" class="menu-item active" onclick="showSection('personal-info')">
+                                <i class="fas fa-user"></i> Personal Information
+                            </a>
+                            <a href="#addresses" class="menu-item" onclick="showSection('addresses')">
+                                <i class="fas fa-map-marker-alt"></i> Addresses
+                            </a>
+                            <a href="#payment-methods" class="menu-item" onclick="showSection('payment-methods')">
+                                <i class="fas fa-credit-card"></i> Payment Methods
+                            </a>
+                            <a href="#bidding-history" class="menu-item" onclick="showSection('bidding-history')">
+                                <i class="fas fa-gavel"></i> Bidding History
+                            </a>
+                            <a href="#watchlist" class="menu-item" onclick="showSection('watchlist')">
+                                <i class="fas fa-eye"></i> Watchlist
+                            </a>
+                            <a href="#notifications" class="menu-item" onclick="showSection('notifications')">
+                                <i class="fas fa-bell"></i> Notifications
+                            </a>
+                            <a href="#security" class="menu-item" onclick="showSection('security')">
+                                <i class="fas fa-shield-alt"></i> Security
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Content -->
+                <div class="profile-content">
+                    <!-- Personal Information Section -->
+                    <div class="content-section active" id="personal-info">
+                        <div class="section-header">
+                            <h3>Personal Information</h3>
+                            <p>Update your personal details and contact information</p>
+                        </div>
+                        
+                        <form class="profile-form" id="personalInfoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" value="John">
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" value="Doe">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" value="john.doe@example.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bio">Bio</label>
+                                <textarea id="bio" name="bio" rows="4" placeholder="Tell us about yourself...">Passionate collector of vintage items and electronics. Always looking for unique pieces.</textarea>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                <button type="button" class="btn btn-outline" onclick="resetForm('personalInfoForm')">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Addresses Section -->
+                    <div class="content-section" id="addresses">
+                        <div class="section-header">
+                            <h3>Shipping Addresses</h3>
+                            <p>Manage your shipping and billing addresses</p>
+                        </div>
+                        
+                        <div class="addresses-list">
+                            <div class="address-card">
+                                <div class="address-header">
+                                    <h4>Home Address</h4>
+                                    <div class="address-actions">
+                                        <button class="btn btn-sm btn-outline" onclick="editAddress(1)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline" onclick="deleteAddress(1)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="address-content">
+                                    <p>John Doe<br>
+                                    123 Main Street, Apt 4B<br>
+                                    New York, NY 10001<br>
+                                    United States</p>
+                                    <div class="address-badges">
+                                        <span class="badge badge-primary">Default</span>
+                                        <span class="badge badge-secondary">Shipping</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="address-card">
+                                <div class="address-header">
+                                    <h4>Work Address</h4>
+                                    <div class="address-actions">
+                                        <button class="btn btn-sm btn-outline" onclick="editAddress(2)">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline" onclick="deleteAddress(2)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="address-content">
+                                    <p>John Doe<br>
+                                    456 Business Ave, Floor 12<br>
+                                    New York, NY 10002<br>
+                                    United States</p>
+                                    <div class="address-badges">
+                                        <span class="badge badge-secondary">Billing</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="addAddress()">
+                            <i class="fas fa-plus"></i> Add New Address
+                        </button>
+                    </div>
+
+                    <!-- Payment Methods Section -->
+                    <div class="content-section" id="payment-methods">
+                        <div class="section-header">
+                            <h3>Payment Methods</h3>
+                            <p>Manage your payment options for quick checkout</p>
+                        </div>
+                        
+                        <div class="payment-methods-list">
+                            <div class="payment-card">
+                                <div class="payment-info">
+                                    <div class="payment-icon">
+                                        <i class="fab fa-cc-visa"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <h4>Visa ending in 4242</h4>
+                                        <p>Expires 12/24</p>
+                                    </div>
+                                </div>
+                                <div class="payment-actions">
+                                    <span class="badge badge-primary">Default</span>
+                                    <button class="btn btn-sm btn-outline" onclick="editPayment(1)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" onclick="deletePayment(1)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-card">
+                                <div class="payment-info">
+                                    <div class="payment-icon">
+                                        <i class="fab fa-paypal"></i>
+                                    </div>
+                                    <div class="payment-details">
+                                        <h4>PayPal</h4>
+                                        <p>john.doe@example.com</p>
+                                    </div>
+                                </div>
+                                <div class="payment-actions">
+                                    <button class="btn btn-sm btn-outline" onclick="editPayment(2)">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline" onclick="deletePayment(2)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="addPaymentMethod()">
+                            <i class="fas fa-plus"></i> Add Payment Method
+                        </button>
+                    </div>
+
+                    <!-- Bidding History Section -->
+                    <div class="content-section" id="bidding-history">
+                        <div class="section-header">
+                            <h3>Bidding History</h3>
+                            <p>View your past and current auction activity</p>
+                        </div>
+                        
+                        <div class="bidding-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="won">Won</button>
+                            <button class="filter-btn" data-filter="lost">Lost</button>
+                        </div>
+                        
+                        <div class="bidding-history-list">
+                            <div class="bid-item">
+                                <div class="bid-image">
+                                    <img src="https://picsum.photos/seed/watch-rolex-456/80/80" alt="Watch">
+                                </div>
+                                <div class="bid-details">
+                                    <h4>Vintage Rolex Submariner</h4>
+                                    <p>Your bid: $2,450</p>
+                                    <p>Status: <span class="status-active">Active</span></p>
+                                </div>
+                                <div class="bid-actions">
+                                    <button class="btn btn-sm btn-primary">View Auction</button>
+                                </div>
+                            </div>
+                            
+                            <div class="bid-item">
+                                <div class="bid-image">
+                                    <img src="https://picsum.photos/seed/laptop-macbook-789/80/80" alt="Laptop">
+                                </div>
+                                <div class="bid-details">
+                                    <h4>MacBook Pro 16" M2 Max</h4>
+                                    <p>Your bid: $2,800</p>
+                                    <p>Status: <span class="status-won">Won</span></p>
+                                </div>
+                                <div class="bid-actions">
+                                    <button class="btn btn-sm btn-primary">View Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Watchlist Section -->
+                    <div class="content-section" id="watchlist">
+                        <div class="section-header">
+                            <h3>My Watchlist</h3>
+                            <p>Items you're tracking for auctions</p>
+                        </div>
+                        
+                        <div class="watchlist-grid">
+                            <div class="watchlist-item">
+                                <div class="watchlist-image">
+                                    <img src="https://picsum.photos/seed/art-abstract-123/200/150" alt="Art">
+                                    <button class="watchlist-remove" onclick="removeFromWatchlist(1)">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="watchlist-info">
+                                    <h4>Original Abstract Painting</h4>
+                                    <p>Current bid: $3,500</p>
+                                    <p>Time left: 2h 15m</p>
+                                    <button class="btn btn-primary btn-sm">Place Bid</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications Section -->
+                    <div class="content-section" id="notifications">
+                        <div class="section-header">
+                            <h3>Notification Preferences</h3>
+                            <p>Choose how you want to receive updates</p>
+                        </div>
+                        
+                        <form class="notification-form">
+                            <div class="notification-group">
+                                <h4>Email Notifications</h4>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="email-bids" checked>
+                                    <span>Outbid notifications</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="email-ending" checked>
+                                    <span>Auction ending reminders</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="email-won" checked>
+                                    <span>Won auction confirmations</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="email-newsletter">
+                                    <span>Weekly newsletter</span>
+                                </label>
+                            </div>
+                            
+                            <div class="notification-group">
+                                <h4>Push Notifications</h4>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="push-bids" checked>
+                                    <span>Real-time bid updates</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="push-messages">
+                                    <span>Messages from vendors</span>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Save Preferences</button>
+                        </form>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div class="content-section" id="security">
+                        <div class="section-header">
+                            <h3>Security Settings</h3>
+                            <p>Manage your account security and privacy</p>
+                        </div>
+                        
+                        <div class="security-options">
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Change Password</h4>
+                                    <p>Last changed 30 days ago</p>
+                                </div>
+                                <button class="btn btn-outline" onclick="changePassword()">Change</button>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Two-Factor Authentication</h4>
+                                    <p>Extra security for your account</p>
+                                </div>
+                                <button class="btn btn-success" onclick="setup2FA()">Enable</button>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Login History</h4>
+                                    <p>View recent account activity</p>
+                                </div>
+                                <button class="btn btn-outline" onclick="viewLoginHistory()">View</button>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Privacy Settings</h4>
+                                    <p>Control your data and visibility</p>
+                                </div>
+                                <button class="btn btn-outline" onclick="privacySettings()">Manage</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/profile.js"></script>
+</body>
+</html>

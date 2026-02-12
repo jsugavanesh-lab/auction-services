@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - AuctionHub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Contact Page Specific Styles */
+        .contact-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 6rem 0 4rem 0;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .contact-hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 1;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .contact-content {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-form-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-form h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .contact-form p {
+            color: #2c2c2c;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin: 0;
+            color: #1a1a1a;
+        }
+
+        .contact-details {
+            color: #2c2c2c;
+            line-height: 1.6;
+        }
+
+        .contact-details p {
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .contact-details a {
+            color: #007bff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-details a:hover {
+            color: #0056b3;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #007bff;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .faq-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #333;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #e9ecef;
+        }
+
+        .faq-question i {
+            color: #007bff;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-answer p {
+            color: #2c2c2c;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .office-section {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .office-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .office-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .office-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .office-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .office-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .office-card:hover .office-image img {
+            transform: scale(1.1);
+        }
+
+        .office-info {
+            padding: 2rem;
+        }
+
+        .office-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .office-info p {
+            color: #2c2c2c;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .office-info p strong {
+            color: #1a1a1a;
+        }
+
+        .team-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            margin: 2rem auto 1rem auto;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+
+        .team-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a1a;
+        }
+
+        .team-info p {
+            color: #007bff;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .team-bio {
+            color: #2c2c2c;
+            padding: 0 1rem 2rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .response-times {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-top: 3rem;
+        }
+
+        .response-times h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .response-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .response-item {
+            text-align: center;
+        }
+
+        .response-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem auto;
+        }
+
+        .response-item h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .response-item p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .office-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .response-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gavel"></i>
+                <span>AuctionHub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="home1.html" class="nav-link">Home 1</a>
+                <a href="home2.html" class="nav-link">Home 2</a>
+                <a href="auctions.html" class="nav-link">Auctions</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="services.html" class="nav-link">Services</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="blog.html" class="nav-link">Blog</a>
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('register')">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="animate-fade-in">
+                <h1>Get in Touch</h1>
+                <p>We're here to help you with any questions about our auction platform</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-layout">
+                <!-- Contact Form -->
+                <div class="contact-form-section animate-slide-in-left">
+                    <h2 class="section-title">Send us a Message</h2>
+                    <p>Fill out the form below and we'll get back to you as soon as possible</p>
+                    
+                    <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="billing">Billing Question</option>
+                                <option value="account">Account Issue</option>
+                                <option value="vendor">Vendor Support</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="partnership">Partnership</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" required placeholder="Tell us more about your inquiry..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                            <button type="button" class="btn btn-outline btn-large" onclick="resetForm()">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info-section animate-slide-in-right">
+                    <div class="contact-card">
+                        <div class="contact-card-header">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>Email Support</h3>
+                        </div>
+                        <div class="contact-details">
+                            <p><strong>General Inquiries:</strong></p>
+                            <p><a href="mailto:support@auctionhub.com">support@auctionhub.com</a></p>
+                            <p><strong>Vendor Support:</strong></p>
+                            <p><a href="mailto:vendors@auctionhub.com">vendors@auctionhub.com</a></p>
+                            <p><strong>Emergency:</strong></p>
+                            <p><a href="mailto:urgent@auctionhub.com">urgent@auctionhub.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-header">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h3>Phone Support</h3>
+                        </div>
+                        <div class="contact-details">
+                            <p><strong>Main Line:</strong></p>
+                            <p><a href="tel:+1-800-AUCTION">+1-800-AUCTION</a></p>
+                            <p><strong>Toll-Free:</strong></p>
+                            <p><a href="tel:+1-888-555-0123">+1-888-555-0123</a></p>
+                            <p><strong>Hours:</strong></p>
+                            <p>Monday - Friday: 9AM - 6PM EST</p>
+                            <p>Saturday: 10AM - 4PM EST</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-header">
+                            <div class="contact-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3>Live Chat</h3>
+                        </div>
+                        <div class="contact-details">
+                            <p>Get instant help from our support team</p>
+                            <p>Available Monday - Friday, 9AM - 6PM EST</p>
+                            <button class="btn btn-primary btn-block" onclick="startLiveChat()">
+                                <i class="fas fa-comment-dots"></i> Start Chat
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-header">
+                            <div class="contact-icon">
+                                <i class="fab fa-twitter"></i>
+                            </div>
+                            <h3>Social Media</h3>
+                        </div>
+                        <div class="contact-details">
+                            <p>Follow us for updates and support</p>
+                            <div class="social-links">
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Response Times -->
+    <section class="response-times">
+        <div class="container">
+            <div class="animate-fade-in">
+                <h3>Our Response Times</h3>
+                <div class="response-grid">
+                    <div class="response-item">
+                        <div class="response-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p>Within 24 hours</p>
+                    </div>
+                    <div class="response-item">
+                        <div class="response-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p>Immediate during business hours</p>
+                    </div>
+                    <div class="response-item">
+                        <div class="response-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h4>Live Chat</h4>
+                        <p>Under 2 minutes</p>
+                    </div>
+                    <div class="response-item">
+                        <div class="response-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h4>Urgent</h4>
+                        <p>Within 1 hour</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Quick answers to common questions</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item animate-fade-in">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I place a bid on an auction?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To place a bid, simply click on the "Place Bid" button on any auction listing. You'll need to be logged in and have sufficient funds in your account. Enter your bid amount and confirm to place your bid.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What are the fees for selling on AuctionHub?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our fee structure is tiered based on the final sale price. For items under $100, we charge 10%. For items between $100-$1,000, it's 8%. For items between $1,000-$10,000, it's 6%. For items over $10,000, it's 4%. There are no listing fees.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does buyer protection work?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our buyer protection program ensures that you receive the item as described. If there's an issue with your purchase, you can file a dispute within 14 days of delivery. We'll mediate between you and the seller to resolve the issue.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-fade-in" style="animation-delay: 0.6s;">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I cancel my bid?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Bids can be cancelled within 1 hour of placing them, as long as the auction hasn't ended. After that, bids are binding. Please bid carefully and only bid on items you're serious about purchasing.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-fade-in" style="animation-delay: 0.8s;">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How do I become a verified seller?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>To become a verified seller, you'll need to complete our verification process. This includes providing government-issued ID, proof of address, and business registration documents if applicable. The process typically takes 2-3 business days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Office Locations -->
+    <section class="office-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Our Offices</h2>
+                <p class="section-subtitle">Visit us at one of our locations worldwide</p>
+            </div>
+            
+            <div class="office-grid">
+                <div class="office-card animate-fade-in">
+                    <div class="office-image">
+                        <img src="https://i.pinimg.com/736x/b7/73/40/b77340ad0a8f5a79554f1f9c2fc04864.jpg" alt="New York Office">
+                    </div>
+                    <div class="office-info">
+                        <h3>New York Headquarters</h3>
+                        <p><strong>Address:</strong> 123 Auction Street, New York, NY 10001</p>
+                        <p><strong>Phone:</strong> +1-212-555-0123</p>
+                        <p><strong>Email:</strong> ny@auctionhub.com</p>
+                        <p><strong>Hours:</strong> Monday - Friday, 9AM - 6PM EST</p>
+                    </div>
+                </div>
+                
+                <div class="office-card animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="office-image">
+                        <img src="https://i.pinimg.com/1200x/5f/3b/ea/5f3bea5abe4621b74833f2410d4521fe.jpg" alt="London Office">
+                    </div>
+                    <div class="office-info">
+                        <h3>London Office</h3>
+                        <p><strong>Address:</strong> 456 Auction Road, London, UK EC1A 1BB</p>
+                        <p><strong>Phone:</strong> +44-20-7123-4567</p>
+                        <p><strong>Email:</strong> london@auctionhub.com</p>
+                        <p><strong>Hours:</strong> Monday - Friday, 9AM - 5PM GMT</p>
+                    </div>
+                </div>
+                
+                <div class="office-card animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="office-image">
+                        <img src="https://i.pinimg.com/1200x/de/ec/3b/deec3ba20954a7d40bc4d718295b32b1.jpg" alt="Tokyo Office">
+                    </div>
+                    <div class="office-info">
+                        <h3>Tokyo Office</h3>
+                        <p><strong>Address:</strong> 789 Auction Avenue, Tokyo, Japan 100-0001</p>
+                        <p><strong>Phone:</strong> +81-3-1234-5678</p>
+                        <p><strong>Email:</strong> tokyo@auctionhub.com</p>
+                        <p><strong>Hours:</strong> Monday - Friday, 9AM - 6PM JST</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Meet Our Support Team</h2>
+                <p class="section-subtitle">Dedicated professionals ready to help you</p>
+            </div>
+            
+            <div class="team-grid">
+                <div class="team-member animate-fade-in">
+                    <div class="team-avatar">
+                        <img src="https://i.pinimg.com/736x/db/fc/6f/dbfc6f4c6da4b14f8ed3d891eee960ed.jpg" alt="Sarah Johnson">
+                    </div>
+                    <div class="team-info">
+                        <h3>Sarah Johnson</h3>
+                        <p>Head of Customer Support</p>
+                    </div>
+                    <div class="team-bio">
+                        Sarah leads our customer support team with over 10 years of experience in the auction industry. She's passionate about ensuring every customer has a great experience.
+                    </div>
+                </div>
+                
+                <div class="team-member animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="team-avatar">
+                        <img src="https://i.pinimg.com/1200x/f1/6a/1a/f16a1adbc6e908d8684e2d29adb8f7aa.jpg" alt="Mike Chen">
+                    </div>
+                    <div class="team-info">
+                        <h3>Mike Chen</h3>
+                        <p>Technical Support Lead</p>
+                    </div>
+                    <div class="team-bio">
+                        Mike specializes in technical support and helps users resolve platform issues. He's an expert in our system and can quickly troubleshoot any technical problems.
+                    </div>
+                </div>
+                
+                <div class="team-member animate-fade-in" style="animation-delay: 0.4s;">
+                    <div class="team-avatar">
+                        <img src="https://i.pinimg.com/1200x/8d/cb/10/8dcb101aa3f9aa7726d3890633431bae.jpg" alt="Lisa Wang">
+                    </div>
+                    <div class="team-info">
+                        <h3>Lisa Wang</h3>
+                        <p>Vendor Relations Manager</p>
+                    </div>
+                    <div class="team-bio">
+                        Lisa works closely with our sellers to ensure they have everything they need to succeed on our platform. She provides personalized support and guidance.
+                    </div>
+                </div>
+                
+                <div class="team-member animate-fade-in" style="animation-delay: 0.6s;">
+                    <div class="team-avatar">
+                        <img src="https://i.pinimg.com/1200x/21/a8/42/21a842ff51f075e9ca0efd91783acf92.jpg" alt="John Smith">
+                    </div>
+                    <div class="team-info">
+                        <h3>John Smith</h3>
+                        <p>Account Specialist</p>
+                    </div>
+                    <div class="team-bio">
+                        John helps users with account-related issues, from registration problems to payment questions. He's known for his friendly and patient approach.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content text-center">
+                <h2 class="section-title">Still Have Questions?</h2>
+                <p>Our support team is here to help you 24/7</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-large" onclick="startLiveChat()">
+                        <i class="fas fa-comment-dots"></i> Start Live Chat
+                    </button>
+                    <button class="btn btn-outline btn-large" onclick="document.querySelector('.contact-form').scrollIntoView()">
+                        <i class="fas fa-envelope"></i> Send Message
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-gavel"></i>
+                        <span>AuctionHub</span>
+                    </div>
+                    <p>Your trusted online auction platform for unique finds and great deals.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="home1.html">Home</a></li>
+                        <li><a href="auctions.html">Auctions</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 AuctionHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Container -->
+    <div id="modalContainer" class="modal-container">
+        <div class="modal-overlay" onclick="closeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Toggle FAQ items
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const allItems = document.querySelectorAll('.faq-item');
+            
+            // Close all other items
+            allItems.forEach(item => {
+                if (item !== faqItem) {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Toggle current item
+            faqItem.classList.toggle('active');
+        }
+
+        // Handle contact form submission
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const data = {
+                firstName: formData.get('firstName'),
+                lastName: formData.get('lastName'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                subject: formData.get('subject'),
+                message: formData.get('message')
+            };
+            
+            // Show success message
+            if (window.showNotification) {
+                window.showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
+            } else {
+                alert('Message sent successfully! We\'ll get back to you soon.');
+            }
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Reset form
+        function resetForm() {
+            document.querySelector('.contact-form').reset();
+        }
+
+        // Start live chat
+        function startLiveChat() {
+            if (window.showNotification) {
+                window.showNotification('Live chat is opening...', 'info');
+            } else {
+                alert('Live chat feature would open here');
+            }
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add smooth scroll behavior
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
